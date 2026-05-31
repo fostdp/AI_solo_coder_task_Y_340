@@ -1,0 +1,168 @@
+{
+  "bridges": [
+    {
+      "id": 1,
+      "name": "赵州桥",
+      "location": "河北赵县",
+      "dynasty": "隋代",
+      "built_year": 605,
+      "arch_span": 37.02,
+      "arch_rise": 7.23,
+      "beam_count": 28,
+      "joint_gap": 0,
+      "asymmetric_load": 0,
+      "description": "世界上现存最早的敞肩石拱桥",
+      "material_type": "stone",
+      "cultural_value": "世界文化遗产",
+      "status": "template",
+      "created_at": "2026-05-31T12:44:48.624Z",
+      "updated_at": "2026-05-31T12:44:48.625Z"
+    },
+    {
+      "id": 2,
+      "name": "卢沟桥",
+      "location": "北京丰台",
+      "dynasty": "金代",
+      "built_year": 1192,
+      "arch_span": 16,
+      "arch_rise": 3.5,
+      "beam_count": 11,
+      "joint_gap": 0,
+      "asymmetric_load": 0,
+      "description": "华北最长的古代石桥",
+      "material_type": "stone",
+      "cultural_value": "全国重点文物保护单位",
+      "status": "template",
+      "created_at": "2026-05-31T12:44:48.625Z",
+      "updated_at": "2026-05-31T12:44:48.625Z"
+    },
+    {
+      "id": 3,
+      "name": "虹桥",
+      "location": "河南开封",
+      "dynasty": "北宋",
+      "built_year": 1050,
+      "arch_span": 20,
+      "arch_rise": 5,
+      "beam_count": 12,
+      "joint_gap": 0,
+      "asymmetric_load": 0,
+      "description": "《清明上河图》中标志性木拱桥",
+      "material_type": "wood",
+      "cultural_value": "历史文化名桥",
+      "status": "template",
+      "created_at": "2026-05-31T12:44:48.625Z",
+      "updated_at": "2026-05-31T12:44:48.625Z"
+    },
+    {
+      "id": 4,
+      "name": "程阳风雨桥",
+      "location": "广西三江",
+      "dynasty": "近代",
+      "built_year": 1916,
+      "arch_span": 16,
+      "arch_rise": 4,
+      "beam_count": 10,
+      "joint_gap": 0,
+      "asymmetric_load": 0,
+      "description": "侗族木构建筑的杰出代表",
+      "material_type": "wood",
+      "cultural_value": "全国重点文物保护单位",
+      "status": "template",
+      "created_at": "2026-05-31T12:44:48.625Z",
+      "updated_at": "2026-05-31T12:44:48.625Z"
+    },
+    {
+      "id": 5,
+      "name": "万安桥",
+      "location": "福建泉州",
+      "dynasty": "北宋",
+      "built_year": 1059,
+      "arch_span": 15,
+      "arch_rise": 3.5,
+      "beam_count": 9,
+      "joint_gap": 0,
+      "asymmetric_load": 0,
+      "description": "中国现存最早的跨海梁式石桥",
+      "material_type": "stone",
+      "cultural_value": "全国重点文物保护单位",
+      "status": "template",
+      "created_at": "2026-05-31T12:44:48.625Z",
+      "updated_at": "2026-05-31T12:44:48.625Z"
+    }
+  ],
+  "snapshots": [],
+  "analysis_records": [
+    {
+      "id": 1,
+      "bridge_id": null,
+      "analysis_type": "capacity_curve",
+      "parameters": {
+        "archSpan": 20,
+        "beamCount": 12,
+        "archRise": 5,
+        "minGap": 0,
+        "maxGap": 0.03,
+        "gapSteps": 5
+      },
+      "results": [
+        {
+          "gap": 0,
+          "gapMm": "0.0",
+          "loadCapacity": 1071,
+          "safetyFactor": 5.35,
+          "maxDeformation": 0.005,
+          "overturningSafetyFactor": 10,
+          "averageGapEffect": 1
+        },
+        {
+          "gap": 0.006,
+          "gapMm": "6.0",
+          "loadCapacity": 998.2,
+          "safetyFactor": 4.99,
+          "maxDeformation": 0.851,
+          "overturningSafetyFactor": 10,
+          "averageGapEffect": 0.46
+        },
+        {
+          "gap": 0.012,
+          "gapMm": "12.0",
+          "loadCapacity": 876.7,
+          "safetyFactor": 4.38,
+          "maxDeformation": 9.603,
+          "overturningSafetyFactor": 10,
+          "averageGapEffect": 0.1
+        },
+        {
+          "gap": 0.018,
+          "gapMm": "18.0",
+          "loadCapacity": 656.8,
+          "safetyFactor": 3.28,
+          "maxDeformation": 17.104,
+          "overturningSafetyFactor": 10,
+          "averageGapEffect": 0.1
+        },
+        {
+          "gap": 0.024,
+          "gapMm": "24.0",
+          "loadCapacity": 719.2,
+          "safetyFactor": 3.6,
+          "maxDeformation": 26.404,
+          "overturningSafetyFactor": 10,
+          "averageGapEffect": 0.1
+        },
+        {
+          "gap": 0.03,
+          "gapMm": "30.0",
+          "loadCapacity": 719.2,
+          "safetyFactor": 3.6,
+          "maxDeformation": 37.505,
+          "overturningSafetyFactor": 10,
+          "averageGapEffect": 0.1
+        }
+      ],
+      "created_at": "2026-05-31T12:44:48.629Z"
+    }
+  ],
+  "initialized": true
+}

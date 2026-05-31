@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>古代木拱桥搭建模拟 - 工程化版</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏯 古代木拱桥搭建模拟</h1>
+            <p class="subtitle">工程化版 | 统一框架·古桥数据库·结构分析 v4.0</p>
+        </header>
+
+        <div class="main-content">
+            <div class="canvas-container">
+                <canvas id="bridgeCanvas" width="900" height="500"></canvas>
+                <div class="animation-controls">
+                    <button id="startBtn" class="btn btn-primary">▶ 开始搭建</button>
+                    <button id="resetBtn" class="btn btn-secondary">↺ 重置</button>
+                    <button id="pauseBtn" class="btn btn-warning" style="display:none;">⏸ 暂停</button>
+                </div>
+            </div>
+
+            <div class="sidebar">
+                <div class="panel">
+                    <h3>📐 桥型参数</h3>
+                    <div class="control-group">
+                        <label>拱跨 (米): <span id="spanValue">20</span></label>
+                        <input type="range" id="archSpan" min="10" max="40" value="20" step="1">
+                    </div>
+                    <div class="control-group">
+                        <label>梁木数量: <span id="beamValue">12</span></label>
+                        <input type="range" id="beamCount" min="6" max="24" value="12" step="1">
+                    </div>
+                    <div class="control-group">
+                        <label>拱高 (米): <span id="riseValue">5</span></label>
+                        <input type="range" id="archRise" min="2" max="10" value="5" step="0.5">
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>🔧 节点缺陷模拟</h3>
+                    <div class="control-group">
+                        <label>节点间隙 (mm): <span id="gapValue">0</span></label>
+                        <input type="range" id="jointGap" min="0" max="30" value="0" step="0.5">
+                        <small style="color: #888; display: block; margin-top: 5px;">
+                            间隙&gt;5mm: 松动 | &gt;15mm: 松榫危险
+                        </small>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>⚖️ 偏载工况测试</h3>
+                    <div class="control-group">
+                        <label>不对称加载: <span id="asymValue">0</span></label>
+                        <input type="range" id="asymmetricLoad" min="-1" max="1" value="0" step="0.05">
+                        <small style="color: #888; display: block; margin-top: 5px;">
+                            负值: 左侧偏重 | 正值: 右侧偏重
+                        </small>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>⚖️ 结构分析</h3>
+                    <div class="result-item">
+                        <span class="label">承载力:</span>
+                        <span class="value" id="loadCapacity">-- kN</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">最大变形:</span>
+                        <span class="value" id="maxDeformation">-- cm</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">安全系数:</span>
+                        <span class="value" id="safetyFactor">--</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">摩擦稳定性:</span>
+                        <span class="value" id="frictionStability">-- %</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">倾覆安全系数:</span>
+                        <span class="value" id="overturningSafety">--</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">水平剪力:</span>
+                        <span class="value" id="shearForce">-- kN</span>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>👁️ 显示选项</h3>
+                    <div class="control-group">
+                        <label style="display: flex; align-items: center; gap: 8px;">
+                            <input type="checkbox" id="showDeformation" checked> 显示变形放大
+                        </label>
+                    </div>
+                    <div class="control-group">
+                        <label style="display: flex; align-items: center; gap: 8px;">
+                            <input type="checkbox" id="showOriginalOutline" checked> 显示原始轮廓
+                        </label>
+                    </div>
+                    <div class="control-group">
+                        <label style="display: flex; align-items: center; gap: 8px;">
+                            <input type="checkbox" id="showDisplacementVectors"> 显示位移向量
+                        </label>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>🏛️ 古桥模板库</h3>
+                    <div class="control-group">
+                        <select id="bridgeTemplate" class="form-control">
+                            <option value="">-- 选择著名古桥 --</option>
+                        </select>
+                        <small style="color: #888; display: block; margin-top: 5px;">
+                            选择历史名桥，加载其设计参数
+                        </small>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>📊 工程分析</h3>
+                    <div class="control-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                        <button id="capacityCurveBtn" class="btn btn-primary btn-sm">承载力曲线</button>
+                        <button id="stabilityCurveBtn" class="btn btn-warning btn-sm">稳定曲线</button>
+                        <button id="optimalDesignBtn" class="btn btn-success btn-sm">优化建议</button>
+                        <button id="compareBtn" class="btn btn-info btn-sm">方案对比</button>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>💾 数据管理</h3>
+                    <button id="saveBtn" class="btn btn-success btn-block">保存桥型参数</button>
+                    <button id="snapshotBtn" class="btn btn-info btn-block">保存结构快照</button>
+                    <button id="loadHistoryBtn" class="btn btn-default btn-block">加载历史数据</button>
+                </div>
+
+                <div class="panel" id="historyPanel" style="display:none;">
+                    <h3>📜 历史记录</h3>
+                    <div id="historyList" class="history-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="charts-section" id="chartsSection" style="display: none; margin-top: 20px;">
+            <div class="charts-grid">
+                <div class="chart-panel">
+                    <h3>📈 间隙-承载力曲线</h3>
+                    <canvas id="capacityChart" height="250"></canvas>
+                    <div id="capacitySummary" class="chart-summary"></div>
+                </div>
+                <div class="chart-panel">
+                    <h3>⚖️ 偏载-倾覆稳定曲线</h3>
+                    <canvas id="stabilityChart" height="250"></canvas>
+                    <div id="stabilitySummary" class="chart-summary"></div>
+                </div>
+            </div>
+            <div class="charts-grid" style="margin-top: 20px;">
+                <div class="chart-panel">
+                    <h3>📐 梁应力分布</h3>
+                    <canvas id="stressChart" height="200"></canvas>
+                </div>
+                <div class="chart-panel">
+                    <h3>💡 优化设计建议</h3>
+                    <div id="optimalDesignList" class="optimal-design-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="analysis-modal" id="analysisModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000; justify-content: center; align-items: center;">
+            <div class="modal-content" style="background: #fff; padding: 30px; border-radius: 10px; max-width: 600px; width: 90%;">
+                <h3>📊 分析计算中...</h3>
+                <p id="modalMessage">正在进行结构分析，请稍候...</p>
+                <div class="progress-bar" style="width: 100%; height: 10px; background: #eee; border-radius: 5px; margin-top: 20px;">
+                    <div id="modalProgress" style="width: 0%; height: 100%; background: linear-gradient(90deg, #3498db, #2980b9); border-radius: 5px; transition: width 0.3s;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="ancientBridgeFramework.js"></script>
+    <script src="bridgeRenderer.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
